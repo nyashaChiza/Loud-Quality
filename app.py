@@ -6,7 +6,8 @@ from flask_migrate import Migrate
 from models.models import db, login_manager
 from routes.auth import auth
 from routes.main import main
-from settings import get_settings
+from routes.news import news
+from config.settings import get_settings
 
 migrate = Migrate()
 
@@ -35,6 +36,7 @@ def create_app():
 
     app.register_blueprint(auth)
     app.register_blueprint(main)
+    app.register_blueprint(news)
 
     @app.teardown_request
     def shutdown_session(exception=None):

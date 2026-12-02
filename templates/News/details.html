@@ -1,25 +1,56 @@
 {% extends 'layout.html' %}
 {% block body %}
-<br />
-<div class="card mb-3 mx-auto col-md-8 bg-white border-light">
-    <div class="carousel-item active">
-        <img class="d-block w-100"   src ="../static/images/Dreamchasers.jpg" alt = "Thumbnails">
-      </div>
- <div class="card-body  ">
-     <p class = "text-bold lead">Meek Mill - Dreamchasers 2</p>
-    
- <p class = "card-text lead">Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestiae unde deleniti odit dolore cum, 
- velit cupiditate, voluptas reprehenderit in architecto iusto vero deserunt voluptatum 
- itaque sit, debitis minima eaque dolores.
- </p>
- <br />
- <p class = "lead "><strong> Tags: <strong><h5 class = "lead text-white"><span class="badge badge-primary"><a class = "lead text-white" href= "#">Meek Mill </a></span> 
-                                <span class="badge badge-primary"><a  class = "lead text-white" href= "#">DreamChasers</a></span></h5>  
-</p>
+<div class="col-12 col-lg-9 mx-auto">
+    <a href="{{ url_for('news.index') }}" class="btn btn-link px-0 mb-3 text-dark">
+        <i class="fa fa-arrow-left mr-1" aria-hidden="true"></i> Back to news
+    </a>
 
-<br />
-  
- </div>
+    {% if error %}
+    <div class="alert alert-warning" role="alert">{{ error }}</div>
+    {% else %}
+    <article class="card border-0 shadow-sm overflow-hidden">
+        {% if article.thumbnail %}
+        <img class="card-img-top" src="{{ article.thumbnail }}" alt="{{ article.title }}"
+             style="max-height: 420px; object-fit: cover;" loading="lazy"
+             onerror="this.remove()">
+        {% endif %}
+
+        <div class="card-body p-4 p-md-5">
+            <h1 class="h3 font-weight-bold mb-3">{{ article.title }}</h1>
+
+            <div class="d-flex flex-wrap align-items-center text-muted small mb-4">
+                {% if article.publisher %}
+                <span class="badge badge-dark mr-2 mb-1">{{ article.publisher }}</span>
+                {% endif %}
+                {% if article.published_at %}
+                <span class="mb-1">
+                    <i class="fa fa-clock-o mr-1" aria-hidden="true"></i>
+                    <time datetime="{{ article.published_at }}">{{ article.published_at }}</time>
+                </span>
+                {% endif %}
+            </div>
+
+            {% if article.description %}
+            <p class="lead border-left border-primary pl-3 mb-4">{{ article.description }}</p>
+            {% endif %}
+
+            {% for paragraph in article.paragraphs %}
+            <p style="line-height: 1.75;">{{ paragraph }}</p>
+            {% else %}
+            {% if not article.description %}
+            <p class="text-muted">No content is available for this article.</p>
+            {% endif %}
+            {% endfor %}
+
+            {% if article.url %}
+            <hr class="my-4">
+            <a href="{{ article.url }}" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+                Read the full story{% if article.publisher %} on {{ article.publisher }}{% endif %}
+                <i class="fa fa-external-link ml-1" aria-hidden="true"></i>
+            </a>
+            {% endif %}
+        </div>
+    </article>
+    {% endif %}
 </div>
-<br />
 {% endblock %}

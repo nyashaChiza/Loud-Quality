@@ -24,17 +24,9 @@ def index():
     pagination = Content.query.order_by(Content.id.desc()).paginate(
         page=page, per_page=6, error_out=False
     )
-    return render_template("Music/home.html", pagination=pagination)
+    return render_template("index.html", pagination=pagination)
 
 
-@main.route("/news")
-def news():
-    return render_template("News/news.html", y=["a", "b", "a", "b", "a", "b"])
-
-
-@main.route("/newsDetails/<int:id>")
-def newsDetails(id):
-    return render_template("News/details.html")
 
 
 @main.route("/details/<int:id>")
