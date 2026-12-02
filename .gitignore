@@ -1,0 +1,24 @@
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Flask / database
+instance/
+*.db
+*.sqlite3
+
+# User uploads
+static/files/
+
+# Editors / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

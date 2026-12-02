@@ -5,7 +5,7 @@
     <p class = "h1 text-muted text-center mx-auto">Upload Your Content</p>
    </div> 
 
-   <form class="needs-validation" novalidate method = "POST" action = "{{ url_for('upload_process') }}" enctype="multipart/form-data">
+   <form class="needs-validation" novalidate method = "POST" action = "{{ url_for('main.upload') }}" enctype="multipart/form-data">
     <div class="row">
       <div class="col-md-6 mb-3">
         
@@ -66,7 +66,6 @@
       </div>
     </div>
 <br />
-<input type="number"  name = "User_id" class="form-control" value = "{{session['user_id']}}" hidden>
 <p class = "h4 text-danger lead text-center mx-auto">*If you want to Upload a body of work that contains multiple files,
     zip them using the (rar or zip)file format and upload the single file.</p>
 
@@ -107,7 +106,7 @@
     </div>
     <div class="col-md-8 mx-auto">
       <div class="form-label-group">
-          <a href="{{url_for('manage')}}" class="btn btn-danger  mx-auto my-2">Back</a>
+          <a href="{{url_for('main.manage')}}" class="btn btn-danger  mx-auto my-2">Back</a>
          </div> 
   </div>
 {% endblock %}

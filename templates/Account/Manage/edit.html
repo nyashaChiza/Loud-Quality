@@ -4,32 +4,31 @@
   <div class="form-label-group">
     <p class = "h1 text-muted text-center mx-auto">Manage Your account</p>
    </div>  
-  <form class="needs-validation"  method = "POST" action = "{{ url_for('edit_process') }}">
+  <form class="needs-validation"  method = "POST" action = "{{ url_for('main.edit') }}">
     <div class="row">
       <div class="col-md-6 mb-3">
         
-        <input type="text" class="form-control" id="firstName" name ="Name" value="{{User_data.First_Name }}" required>
+        <input type="text" class="form-control" id="firstName" name ="Name" value="{{User_data.first_name }}" required>
         <div class="invalid-feedback">
           Valid first name is required.
         </div>
       </div>
       <div class="col-md-6 mb-3">
         
-        <input type="text" class="form-control" id="lastName"  name="Surname" value=" {{User_data.Last_Name }}" required>
+        <input type="text" class="form-control" id="lastName"  name="Surname" value=" {{User_data.last_name }}" required>
         <div class="invalid-feedback">
           Valid last name is required.
         </div>
       </div>
     </div>
     <br />
-    <input type="number"  name = "User_id" class="form-control" value = "{{session['user_id']}}" hidden>
     <div class="mb-3">
      
       <div class="input-group">
         <div class="input-group-prepend">
           <span class="input-group-text">@</span>
         </div>
-        <input type="text" class="form-control" id="username" value = "{{User_data.Username }}" name="Username" required>
+        <input type="text" class="form-control" id="username" value = "{{User_data.username }}" name="Username" required>
         <div class="invalid-feedback" style="width: 100%;">
           Your Username is required.
         </div>
@@ -38,7 +37,7 @@
 
     <div class="mb-3">
       
-      <input type="email" class="form-control" name = "Email" id="email" value = "{{User_data.Email }}" placeholder="you@example.com">
+      <input type="email" class="form-control" name = "Email" id="email" value = "{{User_data.email }}" placeholder="you@example.com">
       <div class="invalid-feedback">
         Please enter a valid email address 
       </div>
@@ -46,7 +45,7 @@
 
     <div class="mb-3">
 
-      <input type="password" id="inputPassword" name = "Password"  class="form-control" value = "{{User_data.Password }}" placeholder="Password" required>
+      <input type="password" id="inputPassword" name = "Password"  class="form-control" value="" placeholder="Leave blank to keep current password">
       <div class="invalid-feedback">
         Please enter your password.
       </div>
@@ -54,7 +53,7 @@
 
     <div class="mb-3">
 
-      <input type="tel" class="form-control" id="address2" value = "{{User_data.Phone_Number }}" name="Phone_Number">
+      <input type="tel" class="form-control" id="address2" value = "{{User_data.phone_number }}" name="Phone_Number">
     </div>
 
     <button class="btn btn-primary btn-lg btn-block" type="submit">Save Information</button>
@@ -62,7 +61,7 @@
     </div>
     <div class="col-md-8 mx-auto">
       <div class="form-label-group">
-          <a href="{{url_for('manage')}}" class="btn btn-danger  mx-auto my-2">Back</a>
+          <a href="{{url_for('main.manage')}}" class="btn btn-danger  mx-auto my-2">Back</a>
          </div> 
   </div>
 {% endblock %}

@@ -33,14 +33,14 @@
 {% endif %}
 <div class="col-md-9 mx-auto ">
     <div class="card mb-4 box-shadow">
-      <div class="mx-auto col-md-4 text-center md-col-6 container alert-success">Welcome, {{session['name']}} </div>
+      <div class="mx-auto col-md-4 text-center md-col-6 container alert-success">Welcome, {{ current_user.username }} </div>
 
     </div>
 </div>
 
 
 <div class="col-md-4">
-  <a style=" text-decoration:none;" href=" {{url_for('viewContent', id=session['user_id'], _external=True)}}">
+  <a style=" text-decoration:none;" href=" {{url_for('main.viewContent')}}">
     <div class="card mb-4 box-shadow">
       <img class="card-img-top rounded" data-src="holder.js/98px65?theme=thumb&bg=25595c&fg=eceeef&text=View Content" alt="Card image cap">
 </div>
@@ -48,7 +48,7 @@
 </div>
 
 <div class="col-md-4">
-  <a style=" text-decoration:none;" href=" {{url_for('upload', id=session['user_id'], _external=True)}}">
+  <a style=" text-decoration:none;" href=" {{url_for('main.upload')}}">
     <div class="card mb-4 box-shadow">
       <img class="card-img-top rounded" data-src="holder.js/98px65?theme=thumb&bg=25595c&fg=eceeef&text=Upload Content" alt="Card image cap">
 </div>
@@ -58,7 +58,7 @@
 
     
 <div class="col-md-4">
-  <a style=" text-decoration:none;" href=" {{url_for('edit', id=session['user_id'], _external=True)}}">  
+  <a style=" text-decoration:none;" href=" {{url_for('main.edit')}}">  
   <div class="card mb-4 box-shadow">
       <img class="card-img-top rounded" data-src="holder.js/98px65?theme=thumb&bg=25595c&fg=eceeef&text= Manage Account" alt="Card image cap">
 </div>
@@ -77,7 +77,7 @@
     </div>
     
     <div class="col-md-4">
-      <a style=" text-decoration:none;" href="{{ url_for('logout')}}">
+      <a style=" text-decoration:none;" href="{{ url_for('auth.logout')}}">
         <div class="card mb-4 box-shadow">
           <img class="card-img-top rounded" data-src="holder.js/98px65?theme=thumb&bg=48595f&fg=eceeef&text=Log Out" alt="Card image cap">
     </div>

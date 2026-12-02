@@ -39,19 +39,19 @@
 
 <div class="row-table">
     <div class="cell" data-title="Artist Name">
-        {{item.Artist_Name}}
+        {{item.artist_name}}
     </div>
     <div class="cell" data-title="Project Name">
-        {{item.Project_Name}}
+        {{item.project_name}}
     </div>
     <div class="cell" data-title="Project Type">
-        {{item.Project_Type}}
+        {{item.project_type}}
     </div>
     <div class="cell" data-title="Views">
-        {{item.Views}}
+        {{item.views}}
     </div>
     <div class="cell" data-title="Downloads">
-        {{item.Downloads}}
+        {{item.downloads}}
     </div>
 </div>
 
@@ -66,7 +66,7 @@
                    
         <div class="col-md-8 mx-auto">
             <div class="form-label-group mx-auto">
-                <a href="{{url_for('manage')}}" class="btn btn-danger  mx-auto my-2">Back</a>
+                <a href="{{url_for('main.manage')}}" class="btn btn-danger  mx-auto my-2">Back</a>
                </div> 
         </div>
         {% endblock %}

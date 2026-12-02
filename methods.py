@@ -1,30 +1,19 @@
 import os
-from flask import request,session 
+
 from werkzeug.utils import secure_filename
 
-def File_handler(file,folder):
-    name = file.filename
-    if "." in name:        
-        string = name[-4:]
-        if string[0] == '.':
-            ext = string.strip(string[0])
-        else:
-            ext = string
 
-        if ext.lower() in [ 'png', 'jpg', 'jpeg','gif','jfif''zip','rar','rar4','mp3','wma','m4a' ]:
-            file_allowed = True
-            file_name = secure_filename(name)
-            #file.save(os.path.join(app.config['ART_FOLDER'], file_name))
-            path =  str(folder) + '/'+str(file_name)
-        else:
-           file_allowed = False
-           path = None
-           file_name = None
-    else:
-           file_allowed = False
-           path = None
-           file_name = None
+def File_handler(file, folder, allowed_extensions):
+    """Validate an uploaded file.
 
-    result = [file_allowed, path, file_name ]
-    return result
+    Returns [allowed, relative_path, safe_file_name].
+    relative_path is the path (relative to the app root) the file should be saved to.
+    """
+    name = secure_filename(file.filename or "")
+    ext = name.rsplit(".", 1)[-1].lower() if "." in name else ""
 
+    if not name or ext not in allowed_extensions:
+        return [False, None, None]
+
+    path = os.path.join(folder, name).replace("\\", "/")
+    return [True, path, name]

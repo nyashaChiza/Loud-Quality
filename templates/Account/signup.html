@@ -1,10 +1,13 @@
 {% extends 'layout.html' %}
 {% block body %}
+{% if alert == "email-taken" %}
+<div class="mx-auto text-center md-col-6 container alert-danger">An account with that email already exists</div>
+{% endif %}
 <div class="col-md-8 mx-auto">
   <div class="form-label-group">
     <p class = "h1 text-muted text-center mx-auto">Please Sign Up</p>
    </div>  
-  <form class="needs-validation"  method = "POST" action = "{{ url_for('sign_up_process') }}">
+  <form class="needs-validation"  method = "POST" action = "{{ url_for('auth.sign_up') }}">
     <div class="row">
       <div class="col-md-6 mb-3">
         
@@ -45,7 +48,7 @@
 
     <div class="mb-3">
 
-      <input type="password" id="inputPassword" name = "Password" class="form-control" placeholder="Password" required>
+      <input type="password" id="inputPassword" name = "Password" class="form-control" placeholder="Leave blank to keep current password">
       <div class="invalid-feedback">
         Please enter your password.
       </div>

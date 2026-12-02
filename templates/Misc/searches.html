@@ -4,12 +4,12 @@
 <br />
 {%  for item in keys %}
 <div class="col-md-4">
-    <a style=" text-decoration:none;" href="../details/{{item.id}}">
+    <a style=" text-decoration:none;" href="{{ url_for('main.details', id=item.id) }}">
     <div class="card mb-4 box-shadow">
-      <img height = 270px width = 20px class="card-img-top" src="../{{item.Image_Name}}"  alt="Card image cap">
+      <img height = 270px width = 20px class="card-img-top" src="/{{item.image_name}}"  alt="Card image cap">
       <div class="card-body">
-          <p class = "text-bold lead">{{item.Artist_Name.capitalize()}} - {{item.Project_Name.capitalize()}} </p>
-        <p class="card-text text-dark lead">{{item.Description[:20]}}.</p>
+          <p class = "text-bold lead">{{item.artist_name.capitalize()}} - {{item.project_name.capitalize()}} </p>
+        <p class="card-text text-dark lead">{{item.description[:20]}}.</p>
         <div class="d-flex justify-content-between align-items-center">
         
           <small class="text-muted">9 views</small>
